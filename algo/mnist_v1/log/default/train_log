@@ -1,0 +1,166 @@
+=================FLAGS==================
+wd: 0.0001
+batch_size: 200
+epochs: 40
+lr: 0.01
+gpu: [0]
+ngpu: 1
+seed: 117
+log_interval: 100
+test_interval: 5
+logdir: /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/./log/default
+data_root: /home/zhaowenyao/Dataset
+decreasing_lr: 80,120
+========================================
+Sequential(
+  (fc1): Linear(in_features=784, out_features=256, bias=True)
+  (relu1): ReLU()
+  (drop1): Dropout(p=0.2, inplace=False)
+  (fc2): Linear(in_features=256, out_features=256, bias=True)
+  (relu2): ReLU()
+  (drop2): Dropout(p=0.2, inplace=False)
+  (out): Linear(in_features=256, out_features=10, bias=True)
+)
+decreasing_lr: [80, 120]
+Train Epoch: 0 [20000/60000] Loss: 0.395606 Acc: 0.8600 lr: 1.00e-02
+Train Epoch: 0 [40000/60000] Loss: 0.249704 Acc: 0.9100 lr: 1.00e-02
+Elapsed 1.36s, 1.36 s/epoch, 0.00 s/batch, ets 52.88s
+	Test set: Average loss: 0.2248, Accuracy: 9330/10000 (93%)
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-0.pth
+Train Epoch: 1 [20000/60000] Loss: 0.261255 Acc: 0.9250 lr: 1.00e-02
+Train Epoch: 1 [40000/60000] Loss: 0.234253 Acc: 0.9200 lr: 1.00e-02
+Elapsed 2.84s, 1.42 s/epoch, 0.00 s/batch, ets 53.87s
+Train Epoch: 2 [20000/60000] Loss: 0.109451 Acc: 0.9700 lr: 1.00e-02
+Train Epoch: 2 [40000/60000] Loss: 0.155437 Acc: 0.9350 lr: 1.00e-02
+Elapsed 3.96s, 1.32 s/epoch, 0.00 s/batch, ets 48.79s
+Train Epoch: 3 [20000/60000] Loss: 0.128325 Acc: 0.9550 lr: 1.00e-02
+Train Epoch: 3 [40000/60000] Loss: 0.152596 Acc: 0.9500 lr: 1.00e-02
+Elapsed 5.08s, 1.27 s/epoch, 0.00 s/batch, ets 45.74s
+Train Epoch: 4 [20000/60000] Loss: 0.138477 Acc: 0.9500 lr: 1.00e-02
+Train Epoch: 4 [40000/60000] Loss: 0.123139 Acc: 0.9600 lr: 1.00e-02
+Elapsed 6.19s, 1.24 s/epoch, 0.00 s/batch, ets 43.32s
+Train Epoch: 5 [20000/60000] Loss: 0.053941 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 5 [40000/60000] Loss: 0.104421 Acc: 0.9850 lr: 1.00e-02
+Elapsed 7.43s, 1.24 s/epoch, 0.00 s/batch, ets 42.09s
+	Test set: Average loss: 0.0800, Accuracy: 9747/10000 (97%)
+Removing old model /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-0.pth
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-5.pth
+Train Epoch: 6 [20000/60000] Loss: 0.070272 Acc: 0.9800 lr: 1.00e-02
+Train Epoch: 6 [40000/60000] Loss: 0.071120 Acc: 0.9750 lr: 1.00e-02
+Elapsed 9.15s, 1.31 s/epoch, 0.00 s/batch, ets 43.12s
+Train Epoch: 7 [20000/60000] Loss: 0.048603 Acc: 0.9850 lr: 1.00e-02
+Train Epoch: 7 [40000/60000] Loss: 0.091437 Acc: 0.9750 lr: 1.00e-02
+Elapsed 10.36s, 1.29 s/epoch, 0.00 s/batch, ets 41.44s
+Train Epoch: 8 [20000/60000] Loss: 0.105664 Acc: 0.9550 lr: 1.00e-02
+Train Epoch: 8 [40000/60000] Loss: 0.061523 Acc: 0.9850 lr: 1.00e-02
+Elapsed 11.61s, 1.29 s/epoch, 0.00 s/batch, ets 39.99s
+Train Epoch: 9 [20000/60000] Loss: 0.104263 Acc: 0.9800 lr: 1.00e-02
+Train Epoch: 9 [40000/60000] Loss: 0.115821 Acc: 0.9800 lr: 1.00e-02
+Elapsed 12.86s, 1.29 s/epoch, 0.00 s/batch, ets 38.59s
+Train Epoch: 10 [20000/60000] Loss: 0.099901 Acc: 0.9700 lr: 1.00e-02
+Train Epoch: 10 [40000/60000] Loss: 0.056542 Acc: 0.9900 lr: 1.00e-02
+Elapsed 14.06s, 1.28 s/epoch, 0.00 s/batch, ets 37.07s
+	Test set: Average loss: 0.0634, Accuracy: 9795/10000 (98%)
+Removing old model /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-5.pth
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-10.pth
+Train Epoch: 11 [20000/60000] Loss: 0.038747 Acc: 0.9900 lr: 1.00e-02
+Train Epoch: 11 [40000/60000] Loss: 0.040199 Acc: 0.9900 lr: 1.00e-02
+Elapsed 15.76s, 1.31 s/epoch, 0.00 s/batch, ets 36.76s
+Train Epoch: 12 [20000/60000] Loss: 0.020401 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 12 [40000/60000] Loss: 0.045603 Acc: 0.9800 lr: 1.00e-02
+Elapsed 17.06s, 1.31 s/epoch, 0.00 s/batch, ets 35.43s
+Train Epoch: 13 [20000/60000] Loss: 0.086409 Acc: 0.9700 lr: 1.00e-02
+Train Epoch: 13 [40000/60000] Loss: 0.028236 Acc: 0.9850 lr: 1.00e-02
+Elapsed 18.30s, 1.31 s/epoch, 0.00 s/batch, ets 33.99s
+Train Epoch: 14 [20000/60000] Loss: 0.050994 Acc: 0.9850 lr: 1.00e-02
+Train Epoch: 14 [40000/60000] Loss: 0.034098 Acc: 0.9900 lr: 1.00e-02
+Elapsed 19.49s, 1.30 s/epoch, 0.00 s/batch, ets 32.48s
+Train Epoch: 15 [20000/60000] Loss: 0.035994 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 15 [40000/60000] Loss: 0.029049 Acc: 0.9900 lr: 1.00e-02
+Elapsed 20.71s, 1.29 s/epoch, 0.00 s/batch, ets 31.07s
+	Test set: Average loss: 0.0603, Accuracy: 9808/10000 (98%)
+Removing old model /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-10.pth
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-15.pth
+Train Epoch: 16 [20000/60000] Loss: 0.064865 Acc: 0.9750 lr: 1.00e-02
+Train Epoch: 16 [40000/60000] Loss: 0.016418 Acc: 0.9950 lr: 1.00e-02
+Elapsed 22.30s, 1.31 s/epoch, 0.00 s/batch, ets 30.18s
+Train Epoch: 17 [20000/60000] Loss: 0.041886 Acc: 0.9850 lr: 1.00e-02
+Train Epoch: 17 [40000/60000] Loss: 0.021784 Acc: 0.9950 lr: 1.00e-02
+Elapsed 23.56s, 1.31 s/epoch, 0.00 s/batch, ets 28.80s
+Train Epoch: 18 [20000/60000] Loss: 0.013336 Acc: 1.0000 lr: 1.00e-02
+Train Epoch: 18 [40000/60000] Loss: 0.016108 Acc: 0.9950 lr: 1.00e-02
+Elapsed 24.88s, 1.31 s/epoch, 0.00 s/batch, ets 27.50s
+Train Epoch: 19 [20000/60000] Loss: 0.016471 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 19 [40000/60000] Loss: 0.015716 Acc: 1.0000 lr: 1.00e-02
+Elapsed 26.19s, 1.31 s/epoch, 0.00 s/batch, ets 26.19s
+Train Epoch: 20 [20000/60000] Loss: 0.042301 Acc: 0.9850 lr: 1.00e-02
+Train Epoch: 20 [40000/60000] Loss: 0.035065 Acc: 0.9950 lr: 1.00e-02
+Elapsed 27.39s, 1.30 s/epoch, 0.00 s/batch, ets 24.78s
+	Test set: Average loss: 0.0574, Accuracy: 9826/10000 (98%)
+Removing old model /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-15.pth
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-20.pth
+Train Epoch: 21 [20000/60000] Loss: 0.042614 Acc: 0.9800 lr: 1.00e-02
+Train Epoch: 21 [40000/60000] Loss: 0.030875 Acc: 0.9900 lr: 1.00e-02
+Elapsed 29.00s, 1.32 s/epoch, 0.00 s/batch, ets 23.73s
+Train Epoch: 22 [20000/60000] Loss: 0.013725 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 22 [40000/60000] Loss: 0.021672 Acc: 0.9950 lr: 1.00e-02
+Elapsed 30.23s, 1.31 s/epoch, 0.00 s/batch, ets 22.34s
+Train Epoch: 23 [20000/60000] Loss: 0.043842 Acc: 0.9800 lr: 1.00e-02
+Train Epoch: 23 [40000/60000] Loss: 0.025661 Acc: 0.9850 lr: 1.00e-02
+Elapsed 31.46s, 1.31 s/epoch, 0.00 s/batch, ets 20.97s
+Train Epoch: 24 [20000/60000] Loss: 0.027304 Acc: 0.9900 lr: 1.00e-02
+Train Epoch: 24 [40000/60000] Loss: 0.025364 Acc: 0.9950 lr: 1.00e-02
+Elapsed 32.72s, 1.31 s/epoch, 0.00 s/batch, ets 19.63s
+Train Epoch: 25 [20000/60000] Loss: 0.013822 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 25 [40000/60000] Loss: 0.013066 Acc: 1.0000 lr: 1.00e-02
+Elapsed 33.91s, 1.30 s/epoch, 0.00 s/batch, ets 18.26s
+	Test set: Average loss: 0.0596, Accuracy: 9828/10000 (98%)
+Removing old model /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-20.pth
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-25.pth
+Train Epoch: 26 [20000/60000] Loss: 0.049341 Acc: 0.9850 lr: 1.00e-02
+Train Epoch: 26 [40000/60000] Loss: 0.031647 Acc: 0.9850 lr: 1.00e-02
+Elapsed 35.49s, 1.31 s/epoch, 0.00 s/batch, ets 17.09s
+Train Epoch: 27 [20000/60000] Loss: 0.013946 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 27 [40000/60000] Loss: 0.012833 Acc: 0.9950 lr: 1.00e-02
+Elapsed 36.75s, 1.31 s/epoch, 0.00 s/batch, ets 15.75s
+Train Epoch: 28 [20000/60000] Loss: 0.015170 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 28 [40000/60000] Loss: 0.009721 Acc: 0.9950 lr: 1.00e-02
+Elapsed 37.98s, 1.31 s/epoch, 0.00 s/batch, ets 14.41s
+Train Epoch: 29 [20000/60000] Loss: 0.025030 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 29 [40000/60000] Loss: 0.038104 Acc: 0.9900 lr: 1.00e-02
+Elapsed 39.34s, 1.31 s/epoch, 0.00 s/batch, ets 13.11s
+Train Epoch: 30 [20000/60000] Loss: 0.013834 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 30 [40000/60000] Loss: 0.024002 Acc: 0.9900 lr: 1.00e-02
+Elapsed 40.60s, 1.31 s/epoch, 0.00 s/batch, ets 11.79s
+	Test set: Average loss: 0.0588, Accuracy: 9834/10000 (98%)
+Removing old model /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-25.pth
+Saving model to /home/zhaowenyao/Conda_prj/E203_AIC/mnist_v1/log/default/best-30.pth
+Train Epoch: 31 [20000/60000] Loss: 0.016136 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 31 [40000/60000] Loss: 0.009477 Acc: 1.0000 lr: 1.00e-02
+Elapsed 42.37s, 1.32 s/epoch, 0.00 s/batch, ets 10.59s
+Train Epoch: 32 [20000/60000] Loss: 0.018208 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 32 [40000/60000] Loss: 0.031570 Acc: 0.9900 lr: 1.00e-02
+Elapsed 43.76s, 1.33 s/epoch, 0.00 s/batch, ets 9.28s
+Train Epoch: 33 [20000/60000] Loss: 0.008937 Acc: 1.0000 lr: 1.00e-02
+Train Epoch: 33 [40000/60000] Loss: 0.004544 Acc: 1.0000 lr: 1.00e-02
+Elapsed 45.14s, 1.33 s/epoch, 0.00 s/batch, ets 7.97s
+Train Epoch: 34 [20000/60000] Loss: 0.017421 Acc: 0.9900 lr: 1.00e-02
+Train Epoch: 34 [40000/60000] Loss: 0.013484 Acc: 0.9950 lr: 1.00e-02
+Elapsed 46.38s, 1.33 s/epoch, 0.00 s/batch, ets 6.63s
+Train Epoch: 35 [20000/60000] Loss: 0.019874 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 35 [40000/60000] Loss: 0.015482 Acc: 0.9900 lr: 1.00e-02
+Elapsed 47.66s, 1.32 s/epoch, 0.00 s/batch, ets 5.30s
+	Test set: Average loss: 0.0588, Accuracy: 9828/10000 (98%)
+Train Epoch: 36 [20000/60000] Loss: 0.014151 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 36 [40000/60000] Loss: 0.010756 Acc: 1.0000 lr: 1.00e-02
+Elapsed 49.29s, 1.33 s/epoch, 0.00 s/batch, ets 4.00s
+Train Epoch: 37 [20000/60000] Loss: 0.027582 Acc: 0.9900 lr: 1.00e-02
+Train Epoch: 37 [40000/60000] Loss: 0.014766 Acc: 0.9950 lr: 1.00e-02
+Elapsed 50.56s, 1.33 s/epoch, 0.00 s/batch, ets 2.66s
+Train Epoch: 38 [20000/60000] Loss: 0.011601 Acc: 0.9950 lr: 1.00e-02
+Train Epoch: 38 [40000/60000] Loss: 0.007251 Acc: 1.0000 lr: 1.00e-02
+Elapsed 51.80s, 1.33 s/epoch, 0.00 s/batch, ets 1.33s
+Train Epoch: 39 [20000/60000] Loss: 0.009125 Acc: 1.0000 lr: 1.00e-02
+Train Epoch: 39 [40000/60000] Loss: 0.005450 Acc: 1.0000 lr: 1.00e-02
+Elapsed 53.01s, 1.33 s/epoch, 0.00 s/batch, ets 0.00s
+Total Elapse: 53.02, Best Result: 98.340%
