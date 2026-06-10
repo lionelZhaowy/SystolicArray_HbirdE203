@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="SmartImportWizard">
+		<item key="SmartImportRootWizardPage.STORE_HIDE_ALREADY_OPEN" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_CLOSE_IMPORTED" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_NESTED_PROJECTS" value="true"/>
+		<item key="SmartImportRootWizardPage.STORE_CONFIGURE_NATURES" value="true"/>
+		<list key="org.eclipse.ui.internal.wizards.datatransfer.SmartImportRootWizardPage.knownSources">
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\SPIDemo"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\PWMDemo"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\InerASM"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\HelloWorld"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\GPIODemo"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\DhryStone"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\DemoNICE"/>
+			<item value="D:\Personal_Files\RISC_Proj\Nuclei_prj\BaseExample\CoreMark"/>
+		</list>
+	</section>
+</section>

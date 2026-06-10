@@ -1,0 +1,39 @@
+# =========================
+# Vivado 忽略项
+# =========================
+*.jou
+*.log
+*.str
+*.zip
+*.dcp
+*.bit
+*.bin
+*.hdf
+*.xsa
+
+# 忽略 Vivado 自动生成的巨型文件夹
+hw/E203_ATK_v4/.Xil/
+hw/E203_ATK_v4/*.cache/
+hw/E203_ATK_v4/*.hw/
+hw/E203_ATK_v4/*.ip_user_files/
+hw/E203_ATK_v4/*.runs/
+hw/E203_ATK_v4/*.sim/
+
+hw/E203_ATKv4_to_MLK_size32/.Xil/
+hw/E203_ATKv4_to_MLK_size32/*.cache/
+hw/E203_ATKv4_to_MLK_size32/*.hw/
+hw/E203_ATKv4_to_MLK_size32/*.ip_user_files/
+hw/E203_ATKv4_to_MLK_size32/*.runs/
+hw/E203_ATKv4_to_MLK_size32/*.sim/
+
+# =========================
+# SDK / Vitis 忽略项
+# =========================
+sw/workspace/.metadata/
+sw/workspace/RemoteSystemsTempFiles/
+*.o
+*.elf
+*.a
+
+# 根据你的习惯，BSP（板级支持包）通常不提交，由团队成员本地重新生成
+sw/workspace/*_bsp/
