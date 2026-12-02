@@ -2,12 +2,24 @@
 
 E203 通过 NICE 协处理器执行五条自定义指令。固件按层设置再量化与 ReLU 参数（`sparam`），加载偏置与权重（`lybuf`、`lwbuf`），启动矩阵乘（`matmul`），再把结果写回（`sybuf`）。跨行地址由硬件产生。两板使用同一套五层 INT8 MNIST 模型，每批 32 张 28×28 图像。
 
+架构图、指令说明和演示截图见[项目介绍](https://lionelzhaowy.github.io/projects/202602-202603-e203ai/)。复现时请按下表选择板卡和工程。
+
 | 板卡 | Vivado 2020.2 工程 | 主时钟 | 固件目标 |
 |---|---|---|---|
 | ATK 达芬奇 Lite，XC7A100T-FGG484-2 | [E203_ATK_v2](hw/E203_ATK_v2/E203_ATK_v2.xpr) | 50 MHz 输入，25 MHz 主时钟 | ATK，16×16 |
 | MLK F26，XCKU060-FFVA1156-2-I | [E203_ATKv4_to_MLK_size32](hw/E203_ATKv4_to_MLK_size32/E203_ATKv4_to_MLK_size32.xpr) | 100 MHz 输入，50 MHz 主时钟 | MLK，32×32 |
 
 ATK 工程沿用 v2 目录名，内部已经包含开发记录中 v4 阶段的五指令接口。两板共享 [MNIST 软件](sw/NICE_Systolic_MNIST_woCopy/application/main.c)。板卡选择决定阵列尺寸；每批图片数均为 32。
+
+## 工具版本
+
+| 用途 | 版本 | 使用依据 |
+|---|---|---|
+| FPGA 工程 | Vivado 2020.2，Windows 64 位，Build 3064766 | 两板 XPR 指定 2020.2，历史布线报告记录构建号。 |
+| 系统仿真 | ModelSim 2020.4，XSim 2020.2 | ModelSim 版本来自历史联仿配置；留存的系统级矩阵算例日志由 XSim 生成。最终 MNIST 联仿状态见下文。 |
+| 固件开发 | NucleiStudio 2022.12，GNU RISC-V GCC 10.2.0，sdk-hbird_sdk 0.1.4 | 两板 ELF 使用此版 GCC 构建。SDK 配置随 [woCopy 工程](sw/NICE_Systolic_MNIST_woCopy/NICE_Systolic_MNIST_woCopy.nuproject) 提供。 |
+| JTAG 调试 | OpenOCD `0.11.0+dev-02424-g787e48e66`，GNU GDB `11.0.50.20210206-git` | OpenOCD 版本取自移植日志，GDB 版本取自配套工具链。 |
+| MNIST 模型 | Python 3.10.18，PyTorch 2.5.1+cu121，MQBench 0.0.6，ONNX 1.18.0，opset 17 | 算法参考环境、数据格式与各阶段入口见[模型说明](algo/mnist_v1/README.md)。 |
 
 ## 构建固件
 
