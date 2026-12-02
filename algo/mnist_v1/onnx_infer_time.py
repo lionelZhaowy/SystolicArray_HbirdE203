@@ -1,10 +1,11 @@
+import os
 import torch
 from torchvision import datasets, transforms
 import onnxruntime as ort
 import time
 
 BATCH_SIZE = 32
-DATA_ROOT = '/home/zhaowenyao/Dataset'
+DATA_ROOT = os.environ.get('MNIST_DATA_ROOT', './data')
 onnx_path = "onnx/MNIST_MLP.onnx"
 
 def get_dataloader():

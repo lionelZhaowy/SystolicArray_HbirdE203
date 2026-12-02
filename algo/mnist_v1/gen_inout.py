@@ -11,7 +11,7 @@ def to_numpy(tensor):
         return tensor.detach().cpu().numpy() if tensor.requires_grad else tensor.cpu().numpy()
 
 BATCH_SIZE = 32
-DATA_ROOT = '/home/zhaowenyao/Dataset'
+DATA_ROOT = os.environ.get('MNIST_DATA_ROOT', './data')
 
 test_loader = torch.utils.data.DataLoader(
             datasets.MNIST(root=DATA_ROOT, train=False, download=True,
@@ -103,7 +103,8 @@ with open(export_path_i, 'w') as f:
                 
         f.write("\t\t},\n")
     f.write("};\n")
-    f.write(labels.numpy().__str__().replace("[", "int input_label[M_LINEAR1] = {").replace("]", "};") + "\n")
+    label_values = ", ".join(str(label) for label in labels.tolist())
+    f.write("int input_label[M_LINEAR1] = {" + label_values + "};\n")
 
 print(f"成功将打包好的数据导出至: {export_path_i}")
 print(f"其中 M_LINEAR1 (行数) = {BATCH_SIZE}")

@@ -1,13 +1,13 @@
+import os
 import torch
 from torch.autograd import Variable
 from torchvision import datasets, transforms
-from DNN_printer import DNN_printer
 from tqdm import tqdm
 
 import model
 
 BATCH_SIZE = 2048
-DATA_ROOT = '/home/zhaowenyao/Dataset'
+DATA_ROOT = os.environ.get('MNIST_DATA_ROOT', './data')
 PTH_PATH_OLD  = "log/MLP_v1.1/best-185.pth"
 PTH_PATH_NEW  = "log/MLP_v1.1/best-185-new.pth"
 norm_old = (0.1307, 0.3081) # the original normalization for MNIST dataset, i.e., (mean, std)
@@ -29,7 +29,7 @@ net.model.fc1.weight.data.copy_(weight_new)
 net.model.fc1.bias.data.copy_(bias_new)
 torch.save(net.state_dict(), PTH_PATH_NEW)
 
-DNN_printer(net, (1,1,28,28), batch_size=1)
+print(net)
 
 
 test_loader = torch.utils.data.DataLoader(

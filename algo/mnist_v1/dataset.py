@@ -3,7 +3,7 @@ from torchvision import datasets, transforms
 import os
 
 
-def get(batch_size, data_root='/home/zhaowenyao/Dataset', train=True, val=True, **kwargs):
+def get(batch_size, data_root=os.environ.get('MNIST_DATA_ROOT', './data'), train=True, val=True, **kwargs):
     data_root = os.path.expanduser(os.path.join(data_root, 'mnist-data'))
     kwargs.pop('input_size', None)
     num_workers = kwargs.setdefault('num_workers', 1)

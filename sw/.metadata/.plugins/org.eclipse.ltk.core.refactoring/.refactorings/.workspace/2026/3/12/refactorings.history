@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">&#x0A;<refactoring comment="Delete resource &apos;NICE_Systolic_MNIST/application/mlp.c&apos;" deleteContents="false" description="Delete resource &apos;NICE_Systolic_MNIST/application/mlp.c&apos;" element1="/NICE_Systolic_MNIST/application/mlp.c" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1774092748453"/>&#x0A;<refactoring comment="Delete resource &apos;NICE_Systolic_MNIST/application/insn.c&apos;" deleteContents="false" description="Delete resource &apos;NICE_Systolic_MNIST/application/insn.c&apos;" element1="/NICE_Systolic_MNIST/application/insn.c" flags="7" id="org.eclipse.ltk.core.refactoring.delete.resources" resources="1" stamp="1774092814884"/>
-</session>

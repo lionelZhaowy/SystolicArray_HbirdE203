@@ -5,7 +5,9 @@
 
 #define  MIN(a, b) 		 ((a) < (b) ? (a) : (b)) // Min Function
 
-#define  ARRAY_SIZE      32 //16 32
+#ifndef ARRAY_SIZE
+#define ARRAY_SIZE 32
+#endif
 #define  DIN_WIDTH       8
 #define  DOUT_WIDTH      32
 #define  DIN_PER_PACK    (DOUT_WIDTH / DIN_WIDTH)

@@ -1,3 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<session version="1.0">&#x0A;<refactoring comment="Rename resource &apos;NICE_Systolic_MNIST/application/mlp.c&apos; to &apos;mlp_nice.c&apos;" description="Rename resource &apos;mlp.c&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="application/mlp.c" name="mlp_nice.c" stamp="1774092692049" updateReferences="true"/>&#x0A;<refactoring comment="Rename resource &apos;NICE_Systolic_MNIST/application/mlp&apos; to &apos;mlp.c&apos;" description="Rename resource &apos;mlp&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="application/mlp" name="mlp.c" stamp="1774092721917" updateReferences="true"/>
-</session>

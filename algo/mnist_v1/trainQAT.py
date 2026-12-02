@@ -24,7 +24,7 @@ parser.add_argument('--seed', type=int, default=117, help='random seed (default:
 parser.add_argument('--log_interval', type=int, default=10,  help='how many batches to wait before logging training status')
 parser.add_argument('--test_interval', type=int, default=5,  help='how many epochs to wait before another test')
 parser.add_argument('--logdir', default='./log/MLP_v1.1_QAT', help='folder to save to the log')
-parser.add_argument('--data_root', default='/home/zhaowenyao/Dataset', help='folder to save the model')
+parser.add_argument('--data_root', default=os.environ.get('MNIST_DATA_ROOT', './data'), help='folder to save the model')
 parser.add_argument('--decreasing_lr', default='80,120', help='decreasing strategy')
 parser.add_argument('--pretrained_pth', default='log/MLP_v1.1/best-185-new.pth', help='the pretrained model path')
 parser.add_argument('--calibrate', default=True, help='whether to calibrate the model')

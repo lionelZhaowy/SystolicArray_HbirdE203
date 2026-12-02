@@ -267,13 +267,16 @@ module e203_tb_top();
   integer i;
 
     reg [7:0] itcm_mem [0:(`E203_ITCM_RAM_DP*8)-1];
+    reg [8*1024-1:0] firmware_file;
+    integer firmware_fd;
     initial begin
-      //C:\Users\bing\Desktop\E203_P1\E203_SIM
-      $readmemh({"D:\\Personal_Files\\RISC_Proj\\Nuclei_prj202212\\E203_128kB\\NICE_Systolic_Linear_v3\\Debug\\NICE_Systolic_Linear_v3.verilog"}, itcm_mem);
-      // $readmemh({"D:\\Personal_Files\\RISC_Proj\\Nuclei_prj202212\\E203_64kB\\SystolicArrayMUL\\Debug\\SystolicArrayMUL.verilog"}, itcm_mem);
-      // $readmemh({"D:/Personal_Files/RISC_Proj/v2/E203_P1/E203_SIM/hello_test.verilog"}, itcm_mem);
-      // $readmemh({"C:\\Users\\bing\\Desktop\\E203_P1\\E203_SIM\\hello_test.verilog"}, itcm_mem);
-      //$readmemh({"C:\\Users\\bing\\Desktop\\E203_P1\\E203_SIM\\hello_world.verilog"}, itcm_mem);
+      if (!$value$plusargs("FIRMWARE=%s", firmware_file))
+        firmware_file = "../../../../../../sw/build/MLK/firmware.mem";
+      firmware_fd = $fopen(firmware_file, "r");
+      if (firmware_fd == 0)
+        $fatal(1, "Cannot open firmware image %0s", firmware_file);
+      $fclose(firmware_fd);
+      $readmemh(firmware_file, itcm_mem);
 
       for (i=0;i<(`E203_ITCM_RAM_DP);i=i+1) begin
           `ITCM.mem_r[i][00+7:00] = itcm_mem[i*8+0];
