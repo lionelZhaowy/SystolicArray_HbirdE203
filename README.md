@@ -13,6 +13,8 @@ ATK 工程沿用 v2 目录名，内部已经包含开发记录中 v4 阶段的�
 
 从 [main.c 的五层调用](sw/NICE_Systolic_MNIST_woCopy/application/main.c#L776) 可以看到上一层的输出怎样传给下一层。要追踪一次矩阵乘，先读 [mlp_nice.c 的首层分块循环](sw/NICE_Systolic_MNIST_woCopy/application/mlp_nice.c#L12)，再按板查看 NICE 指令译码和访存控制。[ATK 16×16 RTL](hw/E203_ATK_v2/E203_ATK_v2.srcs/sources_1/imports/e203/subsys/e203_subsys_nice_core.v) · [MLK 32×32 RTL](hw/E203_ATKv4_to_MLK_size32/E203_ATKv4_to_MLK_size32.srcs/sources_1/imports/e203/subsys/e203_subsys_nice_core.v)
 
+按任务进入：[硬件工程](hw/README.md) · [固件与调试](sw/README.md) · [模型与数据](algo/README.md)。
+
 ## 工具版本
 
 | 用途 | 版本 | 使用依据 |

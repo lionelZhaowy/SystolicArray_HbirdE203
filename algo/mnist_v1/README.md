@@ -2,6 +2,17 @@
 
 五层 MLP 的维度为 784 → 64 → 64 → 32 → 16 → 10。前四层启用 ReLU。数据按 4 个 INT8 组成 1 个 32 位字，先出现的元素放高字节，末层 10 列按组补齐。板上顺序、填充和输出类别由配套 C 工程定义。
 
+## 模型目录中的文件
+
+| 目录 | 从这里取什么 |
+|---|---|
+| [log/MLP_v1.1](log/MLP_v1.1) | 历史浮点检查点 best-185.pth，供归一化转换。 |
+| [log/MLP_v1.1_QAT](log/MLP_v1.1_QAT) | 历史 QAT 检查点 best-105.pth，供 ONNX 导出。 |
+| [onnx](onnx) | 根目录的 MNIST_MLP.onnx 提供伪量化节点，MNIST_MLP_deploy_model.onnx 提供部署权重；生成整数参数时两者配套使用。 |
+| [inference_C](inference_C) | params1/3/5/7/9.txt 对应固件第 1–5 层。input.txt 保存打包像素，output.txt 保存主机对照分数。 |
+| [mqbench](mqbench) | trainQAT.py 使用的训练端量化实现。 |
+| [mqbench_export](mqbench_export) | export_onnx.py 使用的导出端实现。 |
+
 ## 复现顺序
 
 从本目录运行下列命令。Linux 参考环境为 Python 3.10.18、PyTorch 2.5.1+cu121、torchvision 0.20.1+cu121、NumPy 1.26.4、ONNX 1.18.0、onnxsim 0.4.36、TensorBoard 2.19.0，另需 tqdm、OpenCV 和 ONNX Runtime。本地参考环境同时记录 CPU 和 GPU 版 ONNX Runtime，CPU 参考包为 1.22.2。训练和导出脚本使用 CUDA；读取已保存 ONNX 转换权重可用 CPU。训练使用随项目的 mqbench，导出使用 mqbench_export（均标为 0.0.6）。ONNX 元数据记录 opset 17。以上为现有环境与文件记录，完整环境从零安装仍待验证。
