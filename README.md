@@ -11,6 +11,8 @@ E203 通过 NICE 协处理器执行五条自定义指令。固件按层设置再
 
 ATK 工程沿用 v2 目录名，内部已经包含开发记录中 v4 阶段的五指令接口。两板共享 [MNIST 软件](sw/NICE_Systolic_MNIST_woCopy/application/main.c)。板卡选择决定阵列尺寸；每批图片数均为 32。
 
+从 [main.c 的五层调用](sw/NICE_Systolic_MNIST_woCopy/application/main.c#L776) 可以看到上一层的输出怎样传给下一层。要追踪一次矩阵乘，先读 [mlp_nice.c 的首层分块循环](sw/NICE_Systolic_MNIST_woCopy/application/mlp_nice.c#L12)，再按板查看 NICE 指令译码和访存控制。[ATK 16×16 RTL](hw/E203_ATK_v2/E203_ATK_v2.srcs/sources_1/imports/e203/subsys/e203_subsys_nice_core.v) · [MLK 32×32 RTL](hw/E203_ATKv4_to_MLK_size32/E203_ATKv4_to_MLK_size32.srcs/sources_1/imports/e203/subsys/e203_subsys_nice_core.v)
+
 ## 工具版本
 
 | 用途 | 版本 | 使用依据 |
@@ -36,7 +38,7 @@ python sw/build.py MLK
 
 ## 打开 FPGA 工程和上板
 
-1. 安装 Vivado 2020.2 及目标器件支持。打开上表中与板卡对应的 XPR。设计顶层为 `system`，约束为该工程的 `*.srcs/constrs_1/new/system.xdc`。时钟、复位、UART 和 E203 JTAG 依此文件接线。MLK 使用适配 1.8 V 接口的电平转换板；ATK 接线时也须按该版 XDC 和实际板卡原理图核对 IO 电压。
+1. 安装 Vivado 2020.2 及目标器件支持。打开上表中与板卡对应的 XPR。设计顶层为 `system`，约束为该工程的 `*.srcs/constrs_1/new/system.xdc`。时钟、复位、UART 和 E203 JTAG 依此文件接线。MLK 的 1.8 V 调试接口经电平转换板连接 3.3 V 调试器。两板的 FPGA 管脚和 IO 电平见各自的约束文件。[ATK XDC](hw/E203_ATK_v2/E203_ATK_v2.srcs/constrs_1/new/system.xdc) · [MLK XDC](hw/E203_ATKv4_to_MLK_size32/E203_ATKv4_to_MLK_size32.srcs/constrs_1/new/system.xdc)
 2. 在 IP Sources 中核对 `ip_mmcm`、`blk_mem_itcm`、`blk_mem_dtcm` 三份 XCI，执行 Generate Output Products。当前 FPGA 源码的 ITCM 使用参数化 RAM，DTCM 实例化 BRAM IP。IP 配置保留在各板工程内；程序与模型数据由 ELF 装载。
 3. 执行 Run Synthesis、Run Implementation、Generate Bitstream。也可在仓库根目录使用下面的重建入口。目标名可换为 MLK。在 `*.runs/impl_1/` 查看 `system.bit` 和 `system_timing_summary_routed.rpt`。历史 ATK WNS −1.148 ns、34 个建立时间违例端点；历史 MLK 32×32 WNS +0.051 ns、TNS 0。历史 ATK 使用了增量 DCP；源码包关闭增量检查点并从 RTL 重建，布局布线及裕量可能改变。复建后应检查本次报告。
 4. 在 Hardware Manager 连接 **FPGA JTAG**，选择对应 FPGA，Program Device 写入本板的 bitstream。然后连接 **E203 调试 JTAG** 和 UART。IDE 使用仓库随附的 [OpenOCD 调试配置](sw/NICE_Systolic_MNIST_woCopy/NICE_Systolic_MNIST_woCopy_debug_openocd.launch)，其脚本在 SDK 的 `Board/ddr200t/openocd_hbirdv2.cfg`。选择本板 ELF，下载到 ILM 后 Resume。硬件复位或断电后按需要重新加载。
@@ -56,7 +58,12 @@ vivado -mode tcl -source hw/rebuild.tcl -tclargs MLK sim
 
 脚本启动行为仿真，ATK 可用相同命令替换板名。在仿真 Tcl 控制台分段执行 `run 1 ms`，观察 ITCM 初始字、SDK 启动输出、类别及性能行，读完结果后停止。原 testbench 中的 `TEST_PASS` 服务于写特定测试地址的指令测试；MNIST 的观测点为 UART。默认从 Vivado 的 `*.sim/sim_1/behav/modelsim` 运行目录读包内对应板的镜像。自定义运行目录可向 vsim 传入 `+FIRMWARE=<镜像路径>`；镜像格式为字节地址从零开始的 readmemh 文本。
 
-旧工程各自指向 Linear_v1 或 Linear_v3 的历史镜像。3 月 19 日的再量化与打包仿真、3 月 22 日的全连接层仿真早于 3 月 24 日引入的五指令跨行接口。3 月 25 日的最终 MNIST 数字来自串口实测。此处提供的双板 MNIST 联仿入口待在对应 EDA 环境运行。
+| 板卡与装载位置 | 当前 MNIST 镜像（相对仓库根目录） | 历史矩阵算例 |
+|---|---|---|
+| [ATK testbench](hw/E203_ATK_v2/E203_ATK_v2.srcs/sim_1/new/e203_tb_top.v#L274) | `sw/build/ATK/firmware.mem` | Linear_v1 |
+| [MLK testbench](hw/E203_ATKv4_to_MLK_size32/E203_ATKv4_to_MLK_size32.srcs/sim_1/new/e203_tb_top.v#L274) | `sw/build/MLK/firmware.mem` | Linear_v3 |
+
+3 月 19 日的再量化与打包仿真、3 月 22 日的全连接层仿真早于 3 月 24 日引入的五指令跨行接口。3 月 25 日的最终 MNIST 数字来自串口实测。此处提供的双板 MNIST 联仿入口待在对应 EDA 环境运行。
 
 ## 出现问题时先查哪里
 

@@ -20,6 +20,10 @@
 python embed_model.py --output ../../sw/NICE_Systolic_MNIST_woCopy/application
 ```
 
+[嵌入脚本](embed_model.py) 将 ONNX 节点 1、3、5、7、9 依次映射到固件第 1–5 层。例如 `params3.txt` 中的 `W_3/B_3/M_3/N_3` 在固件第 2 层对应 `W_2/B_2/M_2/N_2`，分别保存打包权重、偏置、乘子和移位。生成结果见 [mlp_param.h](../../sw/NICE_Systolic_MNIST_woCopy/application/mlp_param.h)。
+
+脚本只从 [input.txt](inference_C/input.txt) 提取 `input_img` 数组，把 32 张图的 6,272 个打包字写入 [mnist_input.inc](../../sw/NICE_Systolic_MNIST_woCopy/application/mnist_input.inc)，由 [main.c](../../sw/NICE_Systolic_MNIST_woCopy/application/main.c#L709) 引入。[output.txt](inference_C/output.txt) 留在主机上，按行取十个分数中首个最大值的索引（0–9），与同序串口输出的 `max idx` 比较。
+
 开源树保留历史浮点和 QAT 两个选中检查点、两份 ONNX、已打包的参数与固定测试批次，可以从相应步骤开始。重做训练或随机选择批次时使用独立工作副本，便于与历史输入比对。
 
 ## 判断结果
